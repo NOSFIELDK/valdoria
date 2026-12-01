@@ -1,0 +1,6 @@
+# The game's source is committed as a zip archive (valdoria-4.6.zip), so the
+# build unpacks it, installs the build tools in rpg/tools (npm, package-lock.json)
+# and runs their build script, which writes the minified game to rpg/dist.
+[build]
+  command = "python3 -m zipfile -e valdoria-4.6.zip . && cd rpg/tools && npm ci && npm run build"
+  publish = "rpg/dist"
